@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Support Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.hidden { display: none !important; }
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.btn {
+    background: #2563eb;
+    color: white;
+}
+
+.btn:hover { background: #1d4ed8; }
+
+.secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.danger {
+    background: #dc2626;
+    color: white;
+}
+
+/* LOGIN / REGISTER */
+
+.auth {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg,#0f172a,#1d4ed8,#38bdf8);
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px #0003;
+}
+
+.auth-card h1 {
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+.auth-card p {
+    color: #64748b;
+    margin: 15px 0;
+}
+
+/* INPUTS */
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 14px 0 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #2563eb;
+}
+
+/* HEADER */
+
+.topbar {
+    height: 70px;
+    background: #0f172a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+}
+
+.topbar h2 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.menu-btn {
+    background: #334155;
+    color: white;
+    font-size: 20px;
+}
+
+/* SIDEBAR AND LAYOUT */
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+#sidebar {
+    width: 255px;
+    background: #172554;
+    padding: 20px 12px;
+    flex-shrink: 0;
+}
+
+.sidebar-title {
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 12px;
+    letter-spacing: 1px;
+}
+
+#sidebar button {
+    width: 100%;
+    display: block;
+    text-align: left;
+    color: #cbd5e1;
+    background: transparent;
+    padding: 14px;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+#sidebar button:hover,
+#sidebar button.active {
+    background: #2563eb;
+    color: white;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.page h1 {
+    font-size: 27px;
+    margin-bottom: 22px;
+    color: #0f172a;
+}
+
+/* DASHBOARD CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 12px #0000000a;
+}
+
+.stat p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stat h2 {
+    font-size: 30px;
+    color: #2563eb;
+    margin-top: 12px;
+}
+
+/* CONTENT PANELS */
+
+.panel {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 3px 15px #0000000a;
+}
+
+.panel h2 {
+    margin-bottom: 18px;
+}
+
+/* TABLES */
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th {
+    background: #eff6ff;
+    color: #1e40af;
+    text-align: left;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover td { background: #f8fafc; }
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.filters input { max-width: 300px; }
+.filters select { max-width: 200px; }
+
+/* KNOWLEDGE BASE */
+
+.article {
+    border-left: 4px solid #2563eb;
+}
+
+.article h3 {
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+/* CHAT */
+
+.messages {
+    min-height: 250px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.bot {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* ANALYTICS */
+
+#analyticsBars {
+    margin-top: 15px;
+}
+
+/* FOOTER MESSAGE */
+
+#toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #166534;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 8px;
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+    #sidebar { width: 210px; }
+}
+
+@media(max-width: 600px) {
+    .topbar {
+        height: auto;
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .topbar h2 { font-size: 15px; }
+
+    .layout { flex-direction: column; }
+
+    #sidebar { width: 100%; }
+
+    main { padding: 15px; }
+
+    .stats { gap: 10px; }
+
+    .filters { flex-direction: column; }
+
+    .filters input,
+    .filters select { max-width: 100%; }
+
+    .chat-form { flex-wrap: wrap; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN / REGISTER MODULE -->
+
+<div id="authScreen" class="auth">
+
+    <form id="loginForm" class="auth-card">
+
+        <h1>Tech Support System</h1>
+        <p>Welcome back! Login to your account.</p>
+
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="Enter email" required>
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+        <button class="btn" type="submit" style="width:100%;margin-top:20px">
+            Login
+        </button>
+
+        <p>New user? <a href="#" id="showRegister">Create Account</a></p>
+
+        <small>Admin: admin@support.com / admin123</small>
+
+    </form>
+
+    <form id="registerForm" class="auth-card hidden">
+
+        <h1>Create Account</h1>
+        <p>Register to access technical support.</p>
+
+        <label>Full Name</label>
+        <input type="text" id="regName" required>
+
+        <label>Email Address</label>
+        <input type="email" id="regEmail" required>
+
+        <label>Password</label>
+        <input type="password" id="regPassword" minlength="6" required>
+
+        <button class="btn" type="submit" style="width:100%;margin-top:20px">
+            Register
+        </button>
+
+        <p>Already registered? <a href="#" id="showLogin">Login</a></p>
+
+    </form>
+</div>
+
+<!-- MAIN APPLICATION -->
+
+<div id="app" class="hidden">
+
+<header class="topbar">
+
+    <button id="menuBtn" class="menu-btn">☰</button>
+
+    <h2>TECH SUPPORT SYSTEM</h2>
+
+    <div class="top-actions">
+        <button id="darkToggle" class="secondary">Dark Mode</button>
+        <button id="logoutBtn" class="danger">Logout</button>
+    </div>
+
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR: 9 APPLICATION MODULES -->
+
+<nav id="sidebar">
+
+    <p class="sidebar-title">MAIN MENU</p>
+
+    <button data-page="dashboard" class="active">▦ Dashboard</button>
+
+    <button data-page="tasks">▤ Task Management</button>
+
+    <button data-page="chat">▤ Live Chat</button>
+
+    <button data-page="knowledge">▣ Knowledge Base</button>
+
+    <button data-page="customers">♙ Customers Management</button>
+
+    <button data-page="agents">♧ Agent Management</button>
+
+    <button data-page="analytics">▥ Ticket Analytics</button>
+
+    <button data-page="feedback">☆ Feedback & Surveys</button>
+
+    <button data-page="reports">▤ Reports</button>
+
+</nav>
+
+<main>
+
+<!-- 1 DASHBOARD -->
+
+<section id="dashboard" class="page">
+
+    <h1>Dashboard</h1>
+
+    <div class="stats">
+
+        <div class="stat">
+            <p>Total Tickets</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Open Tasks</p>
+            <h2 id="open">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Resolved Tickets</p>
+            <h2 id="resolved">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Total Customers</p>
+            <h2 id="customersCount">0</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h2>Recent Tasks</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task ID</th>
+                        <th>Subject</th>
+                        <th>Customer</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentTasks"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- 2 TASK MANAGEMENT -->
+
+<section id="tasks" class="page hidden">
+
+    <h1>Task Management</h1>
+
+    <button class="btn" id="newTaskBtn">+ Create New Task</button>
+
+    <div class="filters">
+        <input type="search" id="taskSearch" placeholder="Search tasks...">
+
+        <select id="taskStatusFilter">
+            <option value="">All Status</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+            <option>Escalated</option>
+        </select>
+    </div>
+
+    <div class="panel table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Task ID</th>
+                    <th>Subject</th>
+                    <th>Customer</th>
+                    <th>Priority</th>
+                    <th>Agent</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="taskRows"></tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- CREATE / EDIT TASK -->
+
+<section id="createTask" class="page hidden">
+
+    <h1 id="taskFormTitle">Create New Task</h1>
+
+    <form id="taskForm" class="panel">
+
+        <input type="hidden" id="editId">
+
+        <label>Task Subject</label>
+        <input id="subject" required>
+
+        <label>Customer Name</label>
+        <input id="customerName" required>
+
+        <label>Customer Email</label>
+        <input type="email" id="customerEmail" required>
+
+        <label>Priority</label>
+        <select id="priority">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+            <option>Urgent</option>
+        </select>
+
+        <label>Assign Agent</label>
+        <select id="assignedAgent"></select>
+
+        <label>Status</label>
+        <select id="taskStatus">
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+            <option>Escalated</option>
+        </select>
+
+        <label>Description</label>
+        <textarea id="description" rows="5" required></textarea>
+
+        <button class="btn" type="submit">Save Task</button>
+        <button class="secondary" id="cancelTask" type="button">Cancel</button>
+
+    </form>
+
+</section>
+
+<!-- 3 LIVE CHAT -->
+
+<section id="chat" class="page hidden">
+
+    <h1>Live Chat Support</h1>
+
+    <div class="panel">
+
+        <h2>Customer Support Chat</h2>
+
+        <div id="chatMessages" class="messages">
+            <p class="bot">Hello! Welcome to Tech Support. How can we help you?</p>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+            <input id="chatText" placeholder="Type your message..." required>
+            <button class="btn" type="submit">Send</button>
+        </form>
+
+        <small>Chat interface demonstration.</small>
+
+    </div>
+
+</section>
+
+<!-- 4 KNOWLEDGE BASE -->
+
+<section id="knowledge" class="page hidden">
+
+    <h1>Knowledge Base</h1>
+
+    <div class="panel article">
+        <h3>How to Reset Password?</h3>
+        <p>Contact the support team for password reset assistance.</p>
+    </div>
+
+    <div class="panel article">
+        <h3>How to Create a Task?</h3>
+        <p>Go to Task Management, select Create Task and enter the required details.</p>
+    </div>
+
+    <div class="panel article">
+        <h3>How to Track a Task?</h3>
+        <p>Open Task Management and check the current task status.</p>
+    </div>
+
+    <div class="panel article">
+        <h3>How to Contact Support?</h3>
+        <p>Open Live Chat and send your support message.</p>
+    </div>
+
+</section>
+
+<!-- 5 CUSTOMERS MANAGEMENT -->
+
+<section id="customers" class="page hidden">
+
+    <h1>Customers Management</h1>
+
+    <div class="panel table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Total Tasks</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerRows"></tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- 6 AGENT MANAGEMENT -->
+
+<section id="agents" class="page hidden">
+
+    <h1>Agent Management</h1>
+
+    <form id="agentForm" class="panel">
+
+        <h2>Add New Support Agent</h2>
+
+        <label>Agent Name</label>
+        <input id="agentName" required>
+
+        <label>Agent Email</label>
+        <input type="email" id="agentEmail" required>
+
+        <button class="btn" type="submit">Add Agent</button>
+
+    </form>
+
+    <div class="panel table-wrap">
+
+        <h2>Support Agents</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Agent Name</th>
+                    <th>Email</th>
+                    <th>Assigned Tasks</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="agentRows"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- 7 TICKET ANALYTICS -->
+
+<section id="analytics" class="page hidden">
+
+    <h1>Ticket Analytics</h1>
+
+    <div class="stats">
+
+        <div class="stat">
+            <p>Total Tickets</p>
+            <h2 id="analyticsTotal">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Open Tickets</p>
+            <h2 id="analyticsOpen">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>In Progress</p>
+            <h2 id="analyticsProgress">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Resolved Tickets</p>
+            <h2 id="analyticsResolved">0</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h2>Ticket Status Breakdown</h2>
+        <div id="analyticsBars"></div>
+    </div>
+
+</section>
+
+<!-- 8 FEEDBACK AND SURVEYS -->
+
+<section id="feedback" class="page hidden">
+
+    <h1>Feedback & Surveys</h1>
+
+    <form id="feedbackForm" class="panel">
+
+        <h2>Submit Customer Feedback</h2>
+
+        <label>Customer Name</label>
+        <input id="feedbackName" required>
+
+        <label>Task / Ticket ID</label>
+        <input id="feedbackTicket">
+
+        <label>Customer Rating</label>
+        <select id="rating">
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Average</option>
+            <option value="2">2 - Poor</option>
+            <option value="1">1 - Very Poor</option>
+        </select>
+
+        <label>Comments</label>
+        <textarea id="feedbackComment" rows="4"></textarea>
+
+        <button class="btn" type="submit">Submit Feedback</button>
+
+    </form>
+
+    <div class="panel">
+        <h2>Customer Feedback</h2>
+        <div id="feedbackList"></div>
+    </div>
+
+</section>
+
+<!-- 9 REPORTS -->
+
+<section id="reports" class="page hidden">
+
+    <h1>Reports</h1>
+
+    <div class="panel">
+
+        <h2>Support Performance Reports</h2>
+
+        <p>Generate and export technical support task reports.</p>
+
+        <button class="btn" id="exportCSV">Export CSV</button>
+
+        <button class="btn" id="exportPDF">Export PDF</button>
+
+    </div>
+
+    <div class="panel table-wrap">
+
+        <h2>Task Report</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Task ID</th>
+                    <th>Subject</th>
+                    <th>Customer</th>
+                    <th>Agent</th>
+                    <th>Status</th>
+                    <th>SLA</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportRows"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+</main>
+</div>
+
+<div id="toast" role="status"></div>
+
+</div>
+
+<script src="./app.js"></script>
+
+</body>
+</html>
